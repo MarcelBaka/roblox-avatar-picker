@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roblox Avatar Picker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <aside class="panel source">
+    <header>
+      <h1>Avatar Picker</h1>
+      <div class="languages">
+        <button type="button" data-lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" aria-label="English">EN</button>
+      </div>
+    </header>
+
+    <form id="group-form">
+      <label for="group-id" data-i18n="group_id"></label>
+      <div class="field-row">
+        <input id="group-id" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="1200769" required autocomplete="off">
+        <button type="submit" class="button" data-i18n="load"></button>
+      </div>
+      <p id="group-error" class="error" role="alert" hidden></p>
+    </form>
+
+    <form id="roles-form" hidden>
+      <h2 id="group-name"></h2>
+      <fieldset>
+        <legend data-i18n="ranks"></legend>
+        <div id="roles"></div>
+      </fieldset>
+      <button type="submit" class="button primary" data-i18n="start"></button>
+    </form>
+
+    <button id="key-open" type="button" class="link" data-i18n="key_title"></button>
+  </aside>
+
+  <main class="stage">
+    <div id="viewer" class="viewer">
+      <canvas id="canvas" hidden></canvas>
+      <img id="render" alt="" hidden>
+      <div id="message" class="message" role="status">
+        <p id="message-text" data-i18n="welcome"></p>
+        <button id="message-action" type="button" class="button" hidden></button>
+      </div>
+      <div id="notice" class="notice" hidden>
+        <span id="notice-text"></span>
+        <button id="notice-action" type="button" class="link" data-i18n="add_key"></button>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="identity">
+        <a id="player-name" target="_blank" rel="noopener"></a>
+        <span id="player-meta"></span>
+      </div>
+      <div class="actions">
+        <button id="reject" type="button" class="decide reject" disabled><kbd>←</kbd> <span data-i18n="reject"></span></button>
+        <button id="undo" type="button" class="decide undo" disabled><kbd>Z</kbd> <span data-i18n="undo"></span></button>
+        <button id="accept" type="button" class="decide accept" disabled><span data-i18n="accept"></span> <kbd>→</kbd></button>
+      </div>
+    </div>
+  </main>
+
+  <aside class="panel picked">
+    <h2 id="accepted-title"></h2>
+    <ul id="accepted"></ul>
+    <p id="accepted-empty" class="hint" data-i18n="accepted_empty"></p>
+    <div class="picked-footer">
+      <a id="export" class="button primary" href="/api/export" download="Characters.luau" data-i18n="export"></a>
+      <button id="clear-rejected" type="button" class="link" hidden></button>
+    </div>
+  </aside>
+
+  <dialog id="key-dialog">
+    <form id="key-form">
+      <h2 data-i18n="key_title"></h2>
+      <p data-i18n="key_intro"></p>
+      <ol>
+        <li data-i18n-html="key_step1"></li>
+        <li data-i18n-html="key_step2"></li>
+        <li data-i18n="key_step3"></li>
+      </ol>
+      <label for="key-input" data-i18n="key_label"></label>
+      <input id="key-input" type="password" autocomplete="off" required autofocus>
+      <p class="hint" data-i18n="key_hint"></p>
+      <p id="key-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="key-cancel" type="button" class="button" data-i18n="cancel"></button>
+        <button id="key-save" type="submit" class="button primary" data-i18n="key_save"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
